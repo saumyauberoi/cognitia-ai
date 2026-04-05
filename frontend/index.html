@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Study Planner - Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>AI Study Planner</h1>
+            <p>Minimalistic Dashboard • Adaptive Learning • Heuristic Optimization</p>
+        </header>
+
+        <main>
+            <!-- New Overview Stats Panel -->
+            <div class="grid-3 stats-grid">
+                <div class="stat-box">
+                    <span class="stat-label">Total Est. Workload</span>
+                    <strong class="stat-value" id="stat-total-est">0.0h</strong>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">Actual Tracked Time</span>
+                    <strong class="stat-value" id="stat-actual">0.0h</strong>
+                </div>
+                <div class="stat-box" style="border-right:none;">
+                    <span class="stat-label">Avg. Task Difficulty</span>
+                    <strong class="stat-value" id="stat-diff">0.0</strong>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h2>1. Setup Tasks</h2>
+                <form id="add-task-form" class="flex-row" style="margin-bottom: 1.5rem;">
+                    <div class="form-group" style="flex: 2;">
+                        <label>Subject / Task Name</label>
+                        <input type="text" id="inp-subject" class="form-control" required placeholder="e.g. Calculus">
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                        <label>Est. Hours</label>
+                        <input type="number" id="inp-hours" class="form-control" min="0.5" step="0.5" required placeholder="4.0">
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                        <label>Deadline</label>
+                        <input type="date" id="inp-deadline" class="form-control" required>
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                        <label>Difficulty (1-10)</label>
+                        <input type="number" id="inp-diff" class="form-control" min="1" max="10" required placeholder="5">
+                    </div>
+                    <div class="form-group">
+                        <button type="submit" class="btn">Add</button>
+                    </div>
+                </form>
+
+                <div class="scroll-container" id="tasks-list" style="margin-bottom: 1rem;">
+                    <p class="empty-text">No tasks added yet.</p>
+                </div>
+
+                <div class="flex-row" style="padding-top: 1rem; border-top: 1px solid var(--border-color);">
+                     <div class="form-group">
+                        <label>Max Daily Hours</label>
+                        <input type="number" id="inp-max-hours" class="form-control" value="6.0" step="0.5">
+                     </div>
+                     <div class="form-group">
+                        <label>Chronotype (Peak Focus)</label>
+                        <select id="inp-chronotype" class="form-control">
+                            <option value="morning">Morning (Early Bird)</option>
+                            <option value="any">Flexible (Anytime)</option>
+                            <option value="night">Night (Night Owl)</option>
+                        </select>
+                     </div>
+                     <div class="form-group" style="margin-bottom: 1rem;">
+                        <button id="btn-generate" class="btn primary">Start AI Planning</button>
+                        <button id="btn-load-demo" class="btn" style="margin-left: 0.5rem;">Load Demo Data</button>
+                     </div>
+                </div>
+                <div id="status-msg"></div>
+            </div>
+
+            <div class="grid-2">
+                <div class="panel schedule-panel">
+                    <h2>Generated AI Schedule</h2>
+                    <div id="schedule-container" class="scroll-container">
+                        <p class="empty-text">No schedule generated yet.</p>
+                    </div>
+                </div>
+
+                <div class="panel explainability-panel">
+                    <h2>Constraint & Heuristic Logs (XAI)</h2>
+                    <div id="logs-container" class="scroll-container">
+                        <p class="empty-text">Awaiting planning matrix...</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel adaptive-panel">
+                <h2>Tracking & Replanning (Feedback Loop)</h2>
+                <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:1rem;">Input actual performance here. The Adaptive Agent recalculates multipliers, and triggers A* Replanning.</p>
+                <div class="flex-row" style="margin-bottom: 2rem;">
+                    <select id="sim-task-select" class="form-control" style="flex: 2;"></select>
+                    <input type="number" id="sim-hours" class="form-control" placeholder="Actual Hours" step="0.5" style="flex: 1;">
+                    <label style="display:flex; align-items:center; gap:0.5rem; font-size:0.9rem;">
+                        <input type="checkbox" id="sim-completed"> Done?
+                    </label>
+                    <button id="btn-track" class="btn primary">Track & Replan</button>
+                </div>
+                
+                <h3 style="font-size: 1.1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; margin-bottom: 1rem;">Stochastic Chaos Simulator</h3>
+                <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:1rem;">Prove robustness by injecting real-world uncertainty (illness, assignment expansions).</p>
+                <div class="flex-row">
+                    <button id="btn-chaos" class="btn danger">Inject Real-World Chaos</button>
+                </div>
+                <div id="chaos-msg"></div>
+            </div>
+
+            <div class="grid-2">
+                <div class="panel viz-panel">
+                    <h2>Performance Distribution</h2>
+                    <canvas id="progressChart"></canvas>
+                </div>
+                <div class="panel viz-panel">
+                    <h2>Time Allocation (Est. Workload)</h2>
+                    <canvas id="allocationChart"></canvas>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
