@@ -1,7 +1,7 @@
 # cognitia.ai 
-**Adaptive Intelligent Multi-Agent Study Planner with Dynamic Replanning and Heuristic Optimization**
+**adaptive intelligent multi-agent study planner with dynamic replanning and heuristic optimization**
 
-Cognitia.ai is a production-level, AI-driven study scheduling platform designed to mathematically combat the non-deterministic nature of human learning. Expanding far beyond traditional rule-based calendars, Cognitia employs a blend of foundational AI approaches—specifically **A* Search**, **Constraint Satisfaction Problem (CSP)** formulation, and **Reinforcement Learning** mechanics—to dynamically adapt study loads under extreme constraint variability.
+cognitia.ai is a production-level, AI-driven study scheduling platform designed to mathematically combat the non-deterministic nature of human learning. expanding far beyond traditional rule-based calendars, cognitia employs a blend of foundational AI approaches—specifically **A* Search**, **constraint satisfaction problem (CSP)** formulation, and **reinforcement learning** mechanics—to dynamically adapt study loads under extreme constraint variability.
 
 ---
 
